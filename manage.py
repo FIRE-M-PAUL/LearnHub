@@ -1045,7 +1045,17 @@ def dashboard():
                          recent_students=[])
 
 
+def create_tables():
+    """Create database tables if they don't exist"""
+    with app.app_context():
+        try:
+            db.create_all()
+            print("Database tables created successfully!")
+        except Exception as e:
+            print(f"Error creating tables: {e}")
+
 if __name__ == "__main__":
+    create_tables()  # Ensure tables exist before seeding
     seed_test_data()
     # Bind to all network interfaces and use Render's provided PORT
     import os
