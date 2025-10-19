@@ -222,17 +222,17 @@
                 {% for student in students %}
                 <tr>
                   <!-- Student ID column -->
-                  <td>
+                  <td data-label="Student ID">
                     <span class="student-id">{{ student.student_id }}</span>
                   </td>
                   <!-- Student name column -->
-                  <td>
+                  <td data-label="Name">
                     <strong>{{ student.name }}</strong>
                   </td>
                   <!-- Student age column -->
-                  <td>{{ student.age }}</td>
+                  <td data-label="Age">{{ student.age }}</td>
                   <!-- Student email column (clickable) -->
-                  <td>
+                  <td data-label="Email">
                     <a
                       href="mailto:{{ student.email }}"
                       class="text-decoration-none"
@@ -241,7 +241,7 @@
                     </a>
                   </td>
                   <!-- Student courses column -->
-                  <td>
+                  <td data-label="Courses">
                     {% if student.courses %}
                     <!-- Display courses as individual tags -->
                     {% for course in student.courses %}
@@ -252,7 +252,7 @@
                     {% endif %}
                   </td>
                   <!-- Action buttons column -->
-                  <td class="text-center">
+                  <td data-label="Actions" class="text-center">
                     <div class="action-buttons">
                       <!-- View student button -->
                       <a
