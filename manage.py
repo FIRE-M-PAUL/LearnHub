@@ -48,6 +48,11 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 # Initialize SQLAlchemy
 db.init_app(app)
 
+# Create tables on app startup
+with app.app_context():
+    db.create_all()
+    print("Database tables created successfully!")
+
 def create_connection():
     """Create a database connection to the SQLite database"""
     try:
